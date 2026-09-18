@@ -1,3 +1,13 @@
+# Miguel Fernandes 20231662
+This week, we forked the baseline repository, set up an isolated Python virtual environment, and ran the initial predictive pipeline. We configured, executed, and troubleshooted two distinct models—Logistic Regression and a Decision Tree—saving their evaluation metrics and fairness tables to compare performance and analyze potential bias.
+
+Accuracy & Overfitting: Logistic Regression (LR) is stable, with 0.679 train accuracy and 0.678 test accuracy. The Decision Tree (DT) overfits, scoring 0.829 on training but dropping to 0.626 on the test set.   
+F1-Score: LR achieved a higher overall f1-score of 0.67, while DT only reached 0.61.   
+Fairness & Data: Both models show the data needs cleaning, as the fairness tables list messy, duplicated race categories for e.g. "African-American" and "african-american". 
+
+Logistic Regression is the better model right now. Although the Decision Tree performs better on the training data, it memorizes the data (overfitting) and performs worse on new, unseen data. Logistic Regression is much more stable and reliable for predictions.
+
+
 # Baseline Predictive Pipeline -- ETAI
 
 This is the **starting point** for your semester project: a small but *complete* predictive pipeline -- every piece a real project needs (entry point, config, data loading, preprocessing, model, evaluation), just kept as simple as possible for now.
