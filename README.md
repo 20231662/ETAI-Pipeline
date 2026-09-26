@@ -1,5 +1,6 @@
 # Miguel Fernandes 20231662
-Week 2 - This week, we forked the baseline repository, set up an isolated Python virtual environment, and ran the initial predictive pipeline. We configured, executed, and troubleshooted two distinct models—Logistic Regression and a Decision Tree—saving their evaluation metrics and fairness tables to compare performance and analyze potential bias.
+# Week 2 - 
+This week, we forked the baseline repository, set up an isolated Python virtual environment, and ran the initial predictive pipeline. We configured, executed, and troubleshooted two distinct models—Logistic Regression and a Decision Tree—saving their evaluation metrics and fairness tables to compare performance and analyze potential bias.
 
 Accuracy & Overfitting: Logistic Regression (LR) is stable, with 0.679 train accuracy and 0.678 test accuracy. The Decision Tree (DT) overfits, scoring 0.829 on training but dropping to 0.626 on the test set.   
 F1-Score: LR achieved a higher overall f1-score of 0.67, while DT only reached 0.61.   
@@ -7,14 +8,14 @@ Fairness & Data: Both models show the data needs cleaning, as the fairness table
 
 Logistic Regression is the better model right now. Although the Decision Tree performs better on the training data, it memorizes the data (overfitting) and performs worse on new, unseen data. Logistic Regression is much more stable and reliable for predictions.
 
-Week 3 - During Week 3, we completely overhauled our approach, moving away from a naive setup to build a robust, diagnostic-driven predictive pipeline. Our first major collaborative task was engineering an automated diagnostics module to systematically investigate the data before applying any transformations. We implemented statistical tests using Cramér's V to distinguish whether missing data occurred completely at random (MCAR) or followed a predictable pattern (MNAR). Alongside this, we enforced strict domain rules to detect hidden invalid values and built a two-way check to catch both exact row duplicates and repeated identifiers. Backing these automated checks with exploratory data analysis, we used variance inflation factors and correlation matrices to prove mathematical redundancies, allowing us to safely drop three overlapping columns without losing signal. 
-To ensure this new logic scales and remains flexible, we centralized all variables, imputation strategies, and domain rules into our YAML configuration, eliminating brittle hardcoded values across our scripts. This configuration now directly feeds into our leak-safe preprocessing pipeline, where we completely discarded the destructive method of dropping nulls in favor of mechanism-aligned imputation. Crucially, for columns where data was missing not at random (MNAR), we preserved the predictive signal of that absence by generating explicit indicators to flag the missingness.~
 
+# Week 3 - 
+During Week 3, we completely overhauled our approach, moving away from a naive setup to build a robust, diagnostic-driven predictive pipeline. Our first major collaborative task was engineering an automated diagnostics module to systematically investigate the data before applying any transformations. We implemented statistical tests using Cramér's V to distinguish whether missing data occurred completely at random (MCAR) or followed a predictable pattern (MNAR). Alongside this, we enforced strict domain rules to detect hidden invalid values and built a two-way check to catch both exact row duplicates and repeated identifiers. Backing these automated checks with exploratory data analysis, we used variance inflation factors and correlation matrices to prove mathematical redundancies, allowing us to safely drop three overlapping columns without losing signal. 
+To ensure this new logic scales and remains flexible, we centralized all variables, imputation strategies, and domain rules into our YAML configuration, eliminating brittle hardcoded values across our scripts. This configuration now directly feeds into our leak-safe preprocessing pipeline, where we completely discarded the destructive method of dropping nulls in favor of mechanism-aligned imputation. Crucially, for columns where data was missing not at random (MNAR), we preserved the predictive signal of that absence by generating explicit indicators to flag the missingness.
 
+The transition from last week's iteration to the current results shows clear progress in data hygiene, yet it exposes structural flaws in the model's predictive fairness and minority class detection. Data cleaning was successfully implemented, consolidating the messy and duplicated race categories (e.g., "African-American" and "african-american") into a unified demographic format. Consequently, the test accuracy slightly decreased from 0.678 to 0.657, and the overall F1-score dropped from 0.67 to 0.65. This is a realistic reflection of the corrected data distribution rather than a failure. 
 
-
-
-
+The Logistic Regression model remains stable, maintaining a narrow gap of +0.019 between training and test sets, confirming it is not overfitting. However, two critical issues persist: the model is failing to identify actual reoffenders, evidenced by a poor recall of 0.48 for class 1, and it exhibits severe racial bias. Even though our model's False Positive Rate is generally lower than the original COMPAS score, African-Americans still face double the risk of being falsely predicted to reoffend (FPR = 0.28) compared to Caucasians (FPR = 0.14).
 
 
 # Baseline Predictive Pipeline -- ETAI
