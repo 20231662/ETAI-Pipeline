@@ -10,7 +10,6 @@ import numpy as np
 import pandas as pd
 from scipy.stats import chi2_contingency
 
-
 def _cramers_v(confusion_matrix: pd.DataFrame) -> float:
     """Bias-corrected Cramer's V effect size for a chi-square test of association."""
     chi2 = chi2_contingency(confusion_matrix)[0]
