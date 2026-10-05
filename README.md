@@ -17,6 +17,15 @@ The transition from last week's iteration to the current results shows clear pro
 
 The Logistic Regression model remains stable, maintaining a narrow gap of +0.019 between training and test sets, confirming it is not overfitting. However, two critical issues persist: the model is failing to identify actual reoffenders, evidenced by a poor recall of 0.48 for class 1, and it exhibits severe racial bias. Even though our model's False Positive Rate is generally lower than the original COMPAS score, African-Americans still face double the risk of being falsely predicted to reoffend (FPR = 0.28) compared to Caucasians (FPR = 0.14).
 
+# Week 4 -
+
+Logistic Regression - By integrating robust scaling and a 5-fold stratified cross-validation, this model achieved a mean validation accuracy of 67.2%. Its most remarkable achievement is the near-zero train-validation gap of +0.003, proving exceptional stability and resistance to overfitting. Furthermore, it pushed the FPR for African-Americans down to 26%, making it a highly equitable and reliable asset for our pipeline.   
+
+Decision Tree - This non-linear approach struggled significantly, dropping the mean validation accuracy to just 61.2% while expanding the train-validation gap to 0.083. The model heavily overfit the training data and reversed our previous fairness gains, pushing the FPR for African-Americans back up to a problematic 35%. It was ultimately refit on all 5771 development rows, but the out-of-fold metrics clearly indicate poor generalizability.   
+
+Random Forest - While this complex ensemble model reached a high training accuracy of 73.3%, its validation accuracy fell to 64.8%, resulting in a severe gap of 0.085. This indicates that despite its capacity to learn complex data patterns, it fails to generalize well to unseen records. Additionally, it failed to resolve the ethical issues seen in the single tree, maintaining an unacceptable 35% FPR for African-Americans.   
+
+The logistic regression model with cross-validation is the most robust choice. It offers the best collaborative baseline by combining extreme mathematical stability (gap of 0.003) with the most equitable real-world outcomes (26% African-American FPR). 
 
 # Baseline Predictive Pipeline -- ETAI
 
