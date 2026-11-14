@@ -27,6 +27,15 @@ Random Forest - While this complex ensemble model reached a high training accura
 
 The logistic regression model with cross-validation is the most robust choice. It offers the best collaborative baseline by combining extreme mathematical stability (gap of 0.003) with the most equitable real-world outcomes (26% African-American FPR). 
 
+# Week 5/6 - 
+
+Nested Cross-Validation & Hyperparameter TuningImplementing nested cross-validation with Optuna hyperparameter tuning successfully addressed the Random Forest model's previous failure to generalize. The tuning procedure evaluated 30 trials to find the optimal constraints, fundamentally shifting the model's performance profile.   
+-Overfitting Resolved: The gap between training and validation accuracy shrank dramatically from 0.085 to just +0.009. The model achieved a mean training score of 0.690 and a validation score of 0.681.   
+-Robust Generalization: The nested cross-validation design provided a highly honest estimate of performance, showing an optimism of only +0.001 between the inner tuning selection (0.682) and the outer validation folds (0.681).   
+-Optimal Hyperparameters: The grid settled on a max_depth of 22, max_features of 0.5, and a strict min_samples_leaf of 42, successfully preventing the deep trees from memorizing outlier records.   Fairness & Recall Adjustments: The False Positive Rate (FPR) for African-Americans dropped from 35% to 30%. Simultaneously, the model improved its ability to detect actual reoffenders, raising class 1 recall to 0.57 and achieving a macro F1-score of 0.67.   
+
+While this tuned Random Forest mathematically surpasses the previous iterations with a 68.1% validation accuracy, treating it as the definitive final model requires critical scrutiny. The Logistic Regression model from Week 4 still holds a superior fairness profile with a 26% African-American FPR, compared to this ensemble's 30%. The marginal accuracy gain of +0.9% over Logistic Regression does not necessarily justify the degradation in equity. The selection of the final production model must weigh this slight predictive edge against the concrete ethical cost of a higher false positive risk for minority demographics.
+
 # Baseline Predictive Pipeline -- ETAI
 
 This is the **starting point** for your semester project: a small but *complete* predictive pipeline -- every piece a real project needs (entry point, config, data loading, preprocessing, model, evaluation), just kept as simple as possible for now.
