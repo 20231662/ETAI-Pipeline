@@ -10,7 +10,7 @@ model) on the development set (several metrics, and the no-model floor on the sa
 import shutil
 import tempfile
 from datetime import datetime
-
+import sys
 import optuna
 import yaml
 from sklearn.model_selection import StratifiedKFold
@@ -30,7 +30,8 @@ def load_config(path: str = "config.yaml") -> dict:
 
 
 def main():
-    config = load_config()
+    config_path = sys.argv[1] if len(sys.argv) > 1 else "config.yaml"
+    config = load_config(config_path)
     run = datetime.now().strftime("%Y%m%d_%H%M%S")
     model_type = config["model"]["type"]
 
