@@ -40,7 +40,12 @@ preprocessing:
                          v19, v20, v21, v22, v23, v24, v25]
   mnar_indicator_sources: ["workclass"]
   random_state: 42
-  imputation: {numeric_strategy: "median", categorical_strategy: "most_frequent"}
+  imputation:
+    numeric_strategy: "median"      # median | mean | knn | iterative | random_forest
+    categorical_strategy: "most_frequent"
+    n_neighbors: 5
+    max_iter: 10
+    n_estimators: 50
 
 model:
   type: "xgboost"  # dummy | logistic_regression | naive_bayes | decision_tree | random_forest | oblique_random_forest | adaboost | gradient_boosting | hist_gradient_boosting | xgboost
@@ -120,7 +125,13 @@ tuning:
 output:
   results_dir: "results_adult"
   scoreboard: "results_adult/runs.csv"
+  model_path: "models/model_adult.joblib"         
 
 predict:
   path: "data/adult_new.csv"
   output: "results_adult/adult_new_predictions.csv"
+
+anomaly:
+  method: "none"          # none | isolation_forest | lof
+  n_neighbors: 20
+  random_state: 42

@@ -59,8 +59,11 @@ preprocessing:
   mnar_indicator_sources: ["priors_count", "c_charge_degree"]   # get a <col>_was_missing flag
   random_state: 42                                  # target encoder's internal folds
   imputation:
-    numeric_strategy: "median"
+    numeric_strategy: "median"      # median | mean | knn | iterative | random_forest
     categorical_strategy: "most_frequent"
+    n_neighbors: 5
+    max_iter: 10
+    n_estimators: 50
 
 model:
   type: "xgboost"  # dummy | logistic_regression | naive_bayes | decision_tree | random_forest | oblique_random_forest | adaboost | gradient_boosting | hist_gradient_boosting | xgboost
@@ -89,7 +92,7 @@ feature_selection:
     select__min_votes: {type: int, low: 1, high: 3}
 
 tuning:
-  enabled: true
+  enabled: false
   n_trials: 30
   n_splits: 5                                       # folds that score each candidate
   random_state: 42                                  # seeds the sampler and those folds
@@ -140,3 +143,9 @@ tuning:
 output:
   results_dir: "results"
   scoreboard: "results/runs.csv"                    # one row per run; delete it when the data, cleaning or folds change
+  model_path: "models/model.joblib"          # no config_adult.yaml: "models/model_adult.joblib"
+
+anomaly:
+  method: "none"          # none | isolation_forest | lof
+  n_neighbors: 20
+  random_state: 42
